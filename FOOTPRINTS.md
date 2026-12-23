@@ -1,0 +1,11 @@
+# Footprints setup
+
+1. Run `supabase/migrations/20260824000000_footprints.sql` in the connected Supabase project's SQL editor, or apply it with the Supabase CLI. It can be run again. If this project has older tables, back up the database and check their existing column types and required fields before applying it. Rows without an owner are not visible through the app.
+2. In Supabase Authentication → Providers, enable Google and enter your Google OAuth credentials there, not in the frontend. In Google Cloud, allow the callback URI displayed by Supabase. In Supabase Authentication → URL Configuration, allow the app's published and preview URLs as appropriate.
+3. `pnpm exec tsc --noEmit && pnpm build` checks the project. For an end-to-end check, sign in with two test accounts, verify each sees only its own pins and reports, then share an invite and confirm both members can see only the trip's explicitly shared items.
+
+Quick-start uses this browser only. The sample workspace has labeled sample data. Signed-in pins and reviews have an account-scoped browser cache and an outbox for reconnecting; local workspaces are not uploaded automatically. On a shared device, clear site data to remove that device's cached records. Groups need an active connection to share with other accounts. Invite codes grant access to anyone who has the code.
+
+`places.data` holds destination coordinates, state, status, visitation log, timings, crowd, cost, privacy preference and personal photos. `reviews.data` holds the destination ID, period, safety observation, cost, text and device GPS badge. Personal pins are owner-only even when a broader privacy preference is selected. A group can receive a copied destination (name, state and coordinates), but not its private visit log, cost, or photos unless a photo is explicitly uploaded to the group. Reports describe the current workspace's experiences; the GPS badge is device-reported, not independent verification.
+
+Search submits explicit queries to the public Nominatim endpoint (no autocomplete), with attribution and in-session caching. For a high-traffic deployment, use an appropriately provisioned endpoint and follow the [Nominatim usage policy](https://operations.osmfoundation.org/policies/nominatim/).
