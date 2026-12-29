@@ -1,1 +1,10 @@
-{}
+{
+  "description": "Plan and map trips across India, discover nearby destinations, and track visits, safety, costs, photos, and group expenses with privacy controls.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
